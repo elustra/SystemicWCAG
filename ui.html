@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Systemic WCAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  /* fluid blue gradient palette */
+  --sky-1:  #E0F2FE;  /* lightest sky  */
+  --sky-2:  #BAE6FD;
+  --sky-3:  #38BDF8;  /* vivid sky     */
+  --blue-1: #60A5FA;
+  --blue-2: #2563EB;  /* proper blue   */
+  --blue-3: #1D4ED8;
+  --deep-1: #1E3A8A;
+  --deep-2: #0F172A;  /* darkest depth */
+
+  /* header gradient stops */
+  --hdr-a: #0C1445;
+  --hdr-b: #1230AA;
+  --hdr-c: #1a6fc4;
+  --hdr-d: #38BDF8;
+
+  /* surfaces */
+  --bg:     #F0F7FF;
+  --surf:   #FFFFFF;
+  --surf-2: #EFF6FF;
+  --surf-3: #DBEAFE;
+
+  /* text */
+  --tx1:  #0F172A;
+  --tx2:  #1E3A8A;
+  --tx3:  #64748B;
+  --tx4:  #94A3B8;
+
+  --bdr:  rgba(59,130,246,.14);
+  --bdr2: rgba(59,130,246,.22);
+
+  --font: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', 'Courier New', monospace;
+
+  --r:  10px;
+  --rs:  7px;
+
+  --sh1: 0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.04);
+  --sh2: 0 4px 16px rgba(37,99,235,.18), 0 2px 6px rgba(15,23,42,.08);
+  --shf: 0 0 0 3px rgba(56,189,248,.3);
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--tx1);
+  width: 560px;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   HEADER — fluid sky→blue gradient
+═══════════════════════════════════════════ */
+.hdr {
+  background: linear-gradient(145deg,
+    var(--hdr-a) 0%,
+    var(--hdr-b) 28%,
+    var(--hdr-c) 65%,
+    var(--hdr-d) 100%);
+  padding: 16px 22px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; position: relative; overflow: hidden;
+}
+/* mesh highlight */
+.hdr::before {
+  content: '';
+  position: absolute; width: 340px; height: 200px; top: -60px; right: -40px;
+  background: radial-gradient(ellipse, rgba(255,255,255,.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hdr::after {
+  content: '';
+  position: absolute; width: 200px; height: 200px; bottom: -80px; left: 30px;
+  background: radial-gradient(ellipse, rgba(14,165,233,.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.logo-wrap { display: flex; align-items: center; gap: 11px; position: relative; z-index: 1; }
+
+/* ── ELUSTRA LOGO ── */
+.e-logo {
+  width: 36px; height: 33px; flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.3));
+}
+
+.logo-text { display: flex; flex-direction: column; gap: 1px; }
+.logo-name {
+  font-size: 16px; font-weight: 700; color: #fff;
+  letter-spacing: -.3px; line-height: 1;
+}
+.logo-tagline {
+  font-size: 10px; font-weight: 500;
+  color: rgba(255,255,255,.55); letter-spacing: .5px;
+}
+
+/* ═══════════════════════════════════════════
+   BODY
+═══════════════════════════════════════════ */
+.body {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column;
+  background: linear-gradient(170deg, #F0F7FF 0%, #E8F3FE 55%, #EEF4FF 100%);
+  scrollbar-width: thin; scrollbar-color: rgba(56,189,248,.3) transparent;
+}
+.body::-webkit-scrollbar { width: 4px; }
+.body::-webkit-scrollbar-thumb { background: rgba(56,189,248,.3); border-radius: 4px; }
+
+/* ═══════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════ */
+.sec { padding: 18px 20px 0; }
+.sec-last { padding-bottom: 20px; }
+.sep { height: 1px; background: var(--bdr); margin: 18px 20px 0; }
+
+.sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+.sec-pip {
+  width: 3px; height: 16px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--sky-3), var(--blue-2));
+  flex-shrink: 0;
+}
+.sec-label {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .7px; text-transform: uppercase;
+  color: var(--tx3);
+}
+
+/* ═══════════════════════════════════════════
+   URL INPUT
+═══════════════════════════════════════════ */
+.url-shell {
+  display: flex; align-items: center;
+  background: var(--surf);
+  border: 1.5px solid var(--bdr2);
+  border-radius: var(--r);
+  box-shadow: var(--sh1);
+  transition: border-color .18s, box-shadow .18s;
+  position: relative; overflow: hidden;
+}
+.url-shell:focus-within { border-color: var(--sky-3); box-shadow: var(--shf); }
+.url-pre {
+  padding: 0 5px 0 13px; font-size: 13px; font-weight: 500;
+  color: var(--tx4); flex-shrink: 0; user-select: none; white-space: nowrap;
+}
+.url-in {
+  flex: 1; border: none; outline: none;
+  padding: 12px 38px 12px 0;
+  font-family: var(--font); font-size: 13.5px; font-weight: 500;
+  color: var(--tx1); background: transparent; min-width: 0;
+}
+.url-in::placeholder { color: var(--tx4); font-weight: 400; }
+.url-clear {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; display: none;
+  color: var(--tx4); padding: 5px; border-radius: 4px;
+  transition: color .15s, background .15s; align-items: center;
+}
+.url-in:not(:placeholder-shown) ~ .url-clear { display: flex; }
+.url-clear:hover { color: #EF4444; background: #FEF2F2; }
+
+/* ═══════════════════════════════════════════
+   BREAKPOINT TILES  (6 in row)
+═══════════════════════════════════════════ */
+.bp-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; }
+
+.bp-tile {
+  background: var(--surf); border: 1.5px solid var(--bdr2);
+  border-radius: var(--rs); padding: 11px 2px 9px;
+  cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+  position: relative; box-shadow: var(--sh1); user-select: none;
+}
+.bp-tile:hover:not(.on) {
+  border-color: var(--sky-3);
+  background: linear-gradient(145deg, #EFF6FF, #E0F2FE);
+  transform: translateY(-1px); box-shadow: var(--sh2);
+}
+.bp-tile.on {
+  background: linear-gradient(145deg, var(--blue-2), var(--hdr-c), var(--sky-3));
+  border-color: transparent; box-shadow: var(--sh2); transform: translateY(-1px);
+}
+.bp-tile.on::after {
+  content: '';
+  position: absolute; top: 4px; right: 4px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #FDE68A;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.4);
+}
+.bp-ico { color: var(--tx3); transition: color .18s; }
+.bp-tile:hover:not(.on) .bp-ico { color: var(--blue-2); }
+.bp-tile.on .bp-ico { color: rgba(255,255,255,.8); }
+.bp-name {
+  font-size: 9px; font-weight: 700; letter-spacing: .4px;
+  text-transform: uppercase; color: var(--tx2); transition: color .18s;
+}
+.bp-sub { font-size: 8.5px; font-weight: 400; color: var(--tx4); transition: color .18s; }
+.bp-tile.on .bp-name, .bp-tile.on .bp-sub { color: rgba(255,255,255,.9); }
+.bp-tile.on .bp-sub { color: rgba(255,255,255,.6); }
+
+/* ═══════════════════════════════════════════
+   MODULE TILES
+═══════════════════════════════════════════ */
+.mod-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+
+.mod-tile {
+  background: var(--surf); border: 1.5px solid var(--bdr2);
+  border-radius: var(--rs); padding: 13px 12px 11px;
+  cursor: pointer; display: flex; flex-direction: column; gap: 5px;
+  transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+  position: relative; box-shadow: var(--sh1); user-select: none; text-align: left;
+}
+.mod-tile:hover:not(.on) {
+  border-color: var(--sky-3);
+  background: linear-gradient(145deg, #F0F9FF, #E0F2FE);
+  transform: translateY(-1px); box-shadow: var(--sh2);
+}
+.mod-tile.on {
+  background: linear-gradient(145deg, var(--deep-1), var(--blue-2), var(--hdr-c));
+  border-color: transparent; box-shadow: var(--sh2); transform: translateY(-1px);
+}
+
+.tile-ck {
+  position: absolute; top: 7px; right: 7px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(.5);
+  transition: opacity .18s, transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.mod-tile.on .tile-ck { opacity: 1; transform: scale(1); }
+
+.mod-ico { color: var(--tx3); transition: color .18s; }
+.mod-tile:hover:not(.on) .mod-ico { color: var(--blue-2); }
+.mod-tile.on .mod-ico { color: rgba(255,255,255,.82); }
+
+.mod-name { font-size: 12px; font-weight: 700; color: var(--tx1); transition: color .18s; }
+.mod-desc { font-size: 10px; font-weight: 400; color: var(--tx4); line-height: 1.35; transition: color .18s; }
+.mod-tile.on .mod-name { color: #fff; }
+.mod-tile.on .mod-desc { color: rgba(255,255,255,.58); }
+
+/* ═══════════════════════════════════════════
+   OUTPUT CHECKBOXES
+═══════════════════════════════════════════ */
+.out-list { display: flex; flex-direction: column; gap: 6px; }
+
+.out-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surf); border: 1.5px solid var(--bdr2);
+  border-radius: var(--rs); padding: 10px 13px;
+  cursor: pointer; transition: all .18s;
+  box-shadow: var(--sh1); user-select: none;
+}
+.out-row:hover {
+  border-color: var(--sky-3);
+  background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+  box-shadow: var(--sh2);
+}
+.out-row.on {
+  border-color: var(--blue-2);
+  background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(56,189,248,.04));
+}
+
+.out-cb {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid var(--bdr2); background: var(--surf);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .18s;
+}
+.out-row.on .out-cb {
+  background: linear-gradient(135deg, var(--blue-2), var(--sky-3));
+  border-color: var(--blue-2);
+  box-shadow: 0 2px 8px rgba(37,99,235,.35);
+}
+.out-cb svg { opacity: 0; transform: scale(.4) rotate(-15deg); transition: all .2s cubic-bezier(.34,1.56,.64,1); }
+.out-row.on .out-cb svg { opacity: 1; transform: scale(1) rotate(0deg); }
+
+.out-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.out-name { font-size: 12.5px; font-weight: 600; color: var(--tx1); transition: color .18s; }
+.out-desc { font-size: 10.5px; font-weight: 400; color: var(--tx4); line-height: 1.3; }
+.out-row.on .out-name { color: var(--blue-2); }
+
+.out-tag {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--tx4); background: var(--surf-2);
+  padding: 3px 8px; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0; transition: all .18s;
+}
+.out-row.on .out-tag { background: var(--surf-3); color: var(--blue-2); }
+
+/* ═══════════════════════════════════════════
+   ERROR
+═══════════════════════════════════════════ */
+.err-msg {
+  display: none; align-items: center; gap: 9px;
+  background: #FEF2F2; border: 1.5px solid #FECACA;
+  border-radius: var(--rs); padding: 10px 13px;
+  font-size: 12.5px; font-weight: 600; color: #EF4444;
+  margin: 12px 20px 0; animation: errIn .2s ease;
+}
+.err-msg.show { display: flex; }
+@keyframes errIn { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:none; } }
+
+/* ═══════════════════════════════════════════
+   CTA BUTTON
+═══════════════════════════════════════════ */
+.cta-wrap { padding: 16px 20px 0; }
+.cta-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--hdr-a) 0%, var(--hdr-b) 40%, var(--hdr-c) 75%, var(--sky-3) 100%);
+  border: none; border-radius: var(--r); cursor: pointer;
+  font-family: var(--font); font-size: 14px; font-weight: 700; color: #fff;
+  letter-spacing: .2px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+  box-shadow: 0 4px 18px rgba(37,99,235,.4), 0 2px 6px rgba(15,23,42,.1);
+  position: relative; overflow: hidden;
+}
+.cta-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+  transform: translateX(-100%); transition: transform .6s ease;
+}
+.cta-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,99,235,.5), 0 3px 8px rgba(15,23,42,.12);
+}
+.cta-btn:hover:not(:disabled)::before { transform: translateX(100%); }
+.cta-btn:active:not(:disabled) { transform: translateY(0); }
+.cta-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ═══════════════════════════════════════════
+   PROGRESS
+═══════════════════════════════════════════ */
+.prog-wrap {
+  margin: 14px 20px 0;
+  background: var(--surf);
+  border: 1.5px solid var(--bdr2);
+  border-radius: var(--r);
+  overflow: hidden; display: none; box-shadow: var(--sh1);
+}
+.prog-wrap.show { display: block; }
+
+.prog-hdr {
+  background: linear-gradient(135deg, var(--hdr-a) 0%, var(--hdr-b) 40%, var(--hdr-c) 80%, var(--sky-3) 100%);
+  padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+  position: relative; overflow: hidden;
+}
+.prog-hdr::before {
+  content: ''; position: absolute; width: 200px; height: 120px; top: -40px; right: -20px;
+  background: radial-gradient(ellipse, rgba(255,255,255,.1), transparent 70%); pointer-events: none;
+}
+.prog-lbl { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: rgba(255,255,255,.65); }
+.prog-pct { font-size: 20px; font-weight: 700; color: #FDE68A; letter-spacing: -.5px; }
+
+.prog-track { height: 3px; background: var(--surf-3); }
+.prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--blue-2), var(--sky-3));
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.steps-list { padding: 13px 16px; display: flex; flex-direction: column; gap: 7px; }
+.step-row {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 12px; font-weight: 500; color: var(--tx4); transition: color .22s;
+}
+.step-row.active { color: var(--blue-2); font-weight: 600; }
+.step-row.done   { color: #059669; }
+.s-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--surf-3); flex-shrink: 0; transition: background .22s;
+}
+.step-row.active .s-dot { background: var(--sky-3); animation: dotP 1.2s ease-in-out infinite; }
+.step-row.done   .s-dot { background: #059669; }
+@keyframes dotP { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.4; transform:scale(.7); } }
+
+/* ═══════════════════════════════════════════
+   RESULTS TABS
+═══════════════════════════════════════════ */
+.res-wrap {
+  margin: 14px 20px 0;
+  background: var(--surf); border: 1.5px solid var(--bdr2);
+  border-radius: var(--r); overflow: hidden;
+  display: none; box-shadow: var(--sh1);
+}
+.res-wrap.show { display: block; }
+
+.tabs-bar {
+  display: flex; background: var(--surf-2);
+  border-bottom: 1px solid var(--bdr); overflow-x: auto; scrollbar-width: none;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  padding: 9px 12px;
+  font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: .2px;
+  color: var(--tx4); background: none; border: none;
+  border-right: 1px solid var(--bdr); cursor: pointer;
+  white-space: nowrap; transition: color .15s, background .15s;
+}
+.tab-btn:hover { color: var(--tx1); background: rgba(56,189,248,.07); }
+.tab-btn.active {
+  background: var(--surf); color: var(--blue-2); font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--sky-3);
+}
+
+.tab-body {
+  max-height: 220px; overflow-y: auto; padding: 13px 15px;
+  scrollbar-width: thin; scrollbar-color: rgba(56,189,248,.2) transparent;
+}
+.tab-body::-webkit-scrollbar { width: 4px; }
+.tab-body::-webkit-scrollbar-thumb { background: rgba(56,189,248,.2); border-radius: 4px; }
+
+.pane { display: none; }
+.pane.active { display: block; }
+
+/* colour swatches */
+.sw-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw-g   { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.sw-box {
+  width: 34px; height: 34px; border-radius: 7px;
+  border: 1px solid rgba(0,0,0,.07); cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.sw-box:hover { transform: scale(1.14); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.sw-hex { font-size: 7.5px; font-weight: 600; color: var(--tx4); }
+.cat-lbl {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--tx4); margin: 9px 0 5px; width: 100%;
+  display: flex; align-items: center; gap: 8px;
+}
+.cat-lbl::after { content:''; flex:1; height:1px; background: var(--bdr); }
+
+/* ── Accessibility Report Table ── */
+.a11y-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+.a11y-tbl th {
+  text-align: left; padding: 6px 8px; font-size: 9px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  background: var(--surf-2); border-bottom: 1px solid var(--bdr); color: var(--tx4);
+}
+.a11y-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--bdr); font-weight: 500; vertical-align: middle; }
+.a11y-tbl tr:nth-child(even) td { background: #F8FBFF; }
+
+.a11y-swatch {
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.a11y-dot {
+  width: 12px; height: 12px; border-radius: 3px;
+  border: 1px solid rgba(0,0,0,.1); flex-shrink: 0;
+}
+.a11y-preview {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+}
+.badge {
+  display: inline-block; padding: 2px 7px;
+  font-size: 9px; font-weight: 700; letter-spacing: .4px;
+  border-radius: 100px; color: #fff; white-space: nowrap;
+}
+.b-aaa  { background: #059669; }
+.b-aa   { background: #2563EB; }
+.b-aal  { background: #7C3AED; }
+.b-fail { background: #DC2626; }
+
+/* wcag table */
+.wcag-t { width:100%; border-collapse:collapse; font-size:11.5px; }
+.wcag-t th {
+  text-align:left; padding:7px 9px; font-size:9.5px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; background:var(--surf-2); border-bottom:1px solid var(--bdr); color:var(--tx4);
+}
+.wcag-t td { padding:7px 9px; border-bottom:1px solid var(--bdr); font-weight:500; }
+
+/* typography */
+.typo-list { display:flex; flex-direction:column; gap:7px; }
+.typo-row {
+  padding:9px 12px; background:var(--surf-2); border-radius:var(--rs);
+  border-left: 3px solid var(--sky-3);
+}
+.typo-meta { font-size:10px; font-weight:500; color:var(--tx4); margin-top:3px; }
+
+/* spacing */
+.sp-list { display:flex; flex-direction:column; gap:5px; }
+.sp-row  { display:flex; align-items:center; gap:9px; }
+.sp-track { flex:1; height:6px; background:var(--surf-3); border-radius:3px; overflow:hidden; }
+.sp-fill  { height:100%; background:linear-gradient(90deg,var(--blue-2),var(--sky-3)); border-radius:3px; }
+.sp-lbl   { font-size:10px; font-weight:600; color:var(--tx2); min-width:110px; font-family:var(--mono); }
+
+/* grid */
+.gs-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:10px; }
+.gs-c    { background:var(--surf-2); padding:8px 10px; border-radius:var(--rs); border-left:3px solid var(--sky-3); }
+.gs-val  { font-size:20px; font-weight:700; color:var(--blue-2); line-height:1; }
+.gs-lbl  { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--tx4); margin-top:2px; }
+.mini-g  { display:flex; gap:2px; height:28px; border-radius:4px; overflow:hidden; }
+.mini-col { flex:1; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.25); }
+
+/* tech */
+.tech-g { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.tc     { padding:9px 10px; background:var(--surf-2); border-radius:var(--rs); border-left:3px solid var(--blue-2); }
+.tn     { font-size:11.5px; font-weight:700; color:var(--tx1); }
+.tcat   { font-size:9.5px; font-weight:600; color:var(--blue-2); text-transform:uppercase; letter-spacing:.8px; margin-top:2px; }
+
+/* JSON */
+.json-box {
+  background: #0B1120; border-radius: var(--rs);
+  padding: 12px 14px; font-family: var(--mono); font-size: 10.5px;
+  line-height: 1.75; max-height: 175px; overflow-y: auto;
+  color: #94A3B8; white-space: pre-wrap; word-break: break-all;
+}
+.jk { color: #7DD3FC; } .js { color: #86EFAC; } .jn { color: #FCD34D; }
+
+/* ═══════════════════════════════════════════
+   SUCCESS
+═══════════════════════════════════════════ */
+.suc-wrap {
+  margin: 14px 20px 0;
+  border: 1.5px solid #A7F3D0;
+  background: linear-gradient(135deg, #F0FFF9, #ECFDF5);
+  border-radius: var(--r); overflow: hidden; display: none;
+  box-shadow: 0 4px 16px rgba(5,150,105,.12);
+}
+.suc-wrap.show { display: block; }
+.suc-top {
+  background: linear-gradient(135deg, #065F46, #059669);
+  padding: 10px 15px; display: flex; align-items: center; gap: 8px;
+}
+.suc-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+.suc-body  { padding: 11px 15px; }
+.suc-sub   { font-size: 11.5px; font-weight: 500; color: #065F46; margin-bottom: 10px; line-height: 1.45; }
+.dl-row    { display: flex; gap: 7px; flex-wrap: wrap; }
+.dl-btn {
+  padding: 7px 14px; font-family: var(--font); font-size: 11px; font-weight: 700;
+  letter-spacing: .2px; cursor: pointer; border: 1.5px solid;
+  border-radius: var(--rs); transition: all .15s; background: var(--surf);
+}
+.dl-json { color: var(--blue-2); border-color: rgba(37,99,235,.28); }
+.dl-html { color: #B45309; border-color: rgba(180,83,9,.28); }
+.dl-pdf  { color: #DC2626; border-color: rgba(220,38,38,.28); }
+.dl-btn:hover { color: #fff; background: var(--tx1); border-color: var(--tx1); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.ftr {
+  background: var(--surf); padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; border-top: 1px solid var(--bdr); gap: 10px;
+}
+.ftr-copy {
+  font-size: 11px; font-weight: 500; color: var(--tx4);
+  flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ftr-copy b { font-weight: 700; color: var(--tx3); }
+
+.wa-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: #22C55E; border: none; border-radius: 100px; cursor: pointer;
+  padding: 7px 13px; font-family: var(--font); font-size: 11.5px; font-weight: 700;
+  color: #fff; text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  transition: background .15s, box-shadow .15s, transform .15s;
+  box-shadow: 0 2px 10px rgba(34,197,94,.3);
+}
+.wa-btn:hover { background: #16A34A; box-shadow: 0 4px 16px rgba(34,197,94,.4); transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="hdr">
+  <div class="logo-wrap">
+    <!-- Elustra logo — bold white strokes -->
+    <svg class="e-logo" viewBox="0 0 190 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M153.168 19.4551C160.252 19.6323 164.362 27.5479 160.432 33.4443L133.421 73.959L20.5137 71.1367L56.5781 17.04L153.168 19.4551Z"
+            stroke="white" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M56 17L173.5 104M135.5 160L17 72"
+            stroke="white" stroke-width="9" stroke-linecap="round"/>
+      <path d="M169.485 104.862L133.421 158.959L36.832 156.545C29.7477 156.368 25.6377 148.452 29.5684 142.556L56.5781 102.04L169.485 104.862Z"
+            stroke="white" stroke-width="9" stroke-linejoin="round"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Systemic WCAG</span>
+      <span class="logo-tagline">Design Extractor · Elustra</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ BODY ══════════ -->
+<main class="body">
+
+  <!-- URL -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-pip"></div>
+      <span class="sec-label">Website URL</span>
+    </div>
+    <div class="url-shell">
+      <span class="url-pre">https://</span>
+      <input class="url-in" id="url" type="text" placeholder="stripe.com"
+             autocomplete="off" spellcheck="false">
+      <button class="url-clear" onclick="clearURL()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- BREAKPOINTS — 6 -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-pip" style="background:linear-gradient(180deg,#F87171,#DC2626)"></div>
+      <span class="sec-label">Breakpoints</span>
+    </div>
+    <div class="bp-grid">
+
+      <div class="bp-tile on" data-bp="320" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2" width="10" height="20" rx="2"/>
+            <circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="bp-name">Mobile</span>
+        <span class="bp-sub">320px</span>
+      </div>
+
+      <div class="bp-tile on" data-bp="414" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="bp-name">Plus</span>
+        <span class="bp-sub">414px</span>
+      </div>
+
+      <div class="bp-tile on" data-bp="768" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </span>
+        <span class="bp-name">Tablet</span>
+        <span class="bp-sub">768px</span>
+      </div>
+
+      <div class="bp-tile on" data-bp="1024" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="1"/>
+            <path d="M2 20h20M9 20l1-3h4l1 3"/>
+          </svg>
+        </span>
+        <span class="bp-name">Laptop</span>
+        <span class="bp-sub">1024px</span>
+      </div>
+
+      <div class="bp-tile on" data-bp="1440" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="1"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </span>
+        <span class="bp-name">Desktop</span>
+        <span class="bp-sub">1440px</span>
+      </div>
+
+      <div class="bp-tile" data-bp="1920" onclick="toggleBp(this)">
+        <span class="bp-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="14" rx="1"/>
+            <path d="M7 22h10M12 18v4"/>
+          </svg>
+        </span>
+        <span class="bp-name">4K</span>
+        <span class="bp-sub">1920px</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- MODULES -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-pip" style="background:linear-gradient(180deg,#FCD34D,#F59E0B)"></div>
+      <span class="sec-label">Analysis Modules</span>
+    </div>
+    <div class="mod-grid">
+
+      <div class="mod-tile on" data-mod="colors" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.1 0 2-.9 2-2v-.5c0-.55-.22-1.05-.59-1.41-.36-.36-.59-.86-.59-1.41 0-1.1.9-2 2-2h2c3.31 0 6-2.69 6-6 0-4.97-4.48-9-10-9z"/><circle cx="6.5" cy="11.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="11.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+        <span class="mod-name">Colours</span>
+        <span class="mod-desc">Palette + WCAG contrast</span>
+      </div>
+
+      <div class="mod-tile on" data-mod="typography" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
+        <span class="mod-name">Typography</span>
+        <span class="mod-desc">Scale, fonts, weights</span>
+      </div>
+
+      <div class="mod-tile on" data-mod="spacing" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 3H3M21 21H3M12 7v10M8 9v6M16 9v6"/></svg></span>
+        <span class="mod-name">Spacing</span>
+        <span class="mod-desc">Tokens + rem scale</span>
+      </div>
+
+      <div class="mod-tile on" data-mod="grid" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="mod-name">Grid</span>
+        <span class="mod-desc">Columns + gutter</span>
+      </div>
+
+      <div class="mod-tile on" data-mod="techstack" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M13 4l-2 16"/></svg></span>
+        <span class="mod-name">Tech Stack</span>
+        <span class="mod-desc">Frameworks + libs</span>
+      </div>
+
+      <div class="mod-tile on" data-mod="assets" onclick="toggleMod(this)">
+        <span class="tile-ck"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></span>
+        <span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></span>
+        <span class="mod-name">Assets</span>
+        <span class="mod-desc">Icons + images</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- OUTPUT CHECKBOXES -->
+  <section class="sec sec-last">
+    <div class="sec-head">
+      <div class="sec-pip" style="background:linear-gradient(180deg,#C084FC,#7C3AED)"></div>
+      <span class="sec-label">Export Formats</span>
+    </div>
+    <div class="out-list">
+
+      <div class="out-row on" data-fmt="figma" onclick="toggleOut(this)">
+        <div class="out-cb"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>
+        <div class="out-text">
+          <span class="out-name">Figma Frames</span>
+          <span class="out-desc">5 artboards — palette, accessibility, type, spacing, tech</span>
+        </div>
+        <span class="out-tag">.fig</span>
+      </div>
+
+      <div class="out-row on" data-fmt="pdf" onclick="toggleOut(this)">
+        <div class="out-cb"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>
+        <div class="out-text">
+          <span class="out-name">PDF Report</span>
+          <span class="out-desc">Print-ready design system + accessibility report</span>
+        </div>
+        <span class="out-tag">.pdf</span>
+      </div>
+
+      <div class="out-row on" data-fmt="html" onclick="toggleOut(this)">
+        <div class="out-cb"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>
+        <div class="out-text">
+          <span class="out-name">HTML Styleguide</span>
+          <span class="out-desc">Deployable styleguide with CSS tokens + a11y table</span>
+        </div>
+        <span class="out-tag">.html</span>
+      </div>
+
+      <div class="out-row on" data-fmt="json" onclick="toggleOut(this)">
+        <div class="out-cb"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>
+        <div class="out-text">
+          <span class="out-name">JSON Tokens</span>
+          <span class="out-desc">Style Dictionary–compatible design tokens</span>
+        </div>
+        <span class="out-tag">.json</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ERROR -->
+  <div class="err-msg" id="err">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    <span id="err-txt"></span>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <button class="cta-btn" id="cta" onclick="start()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      Extract Design System
+    </button>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap" id="prog">
+    <div class="prog-hdr">
+      <span class="prog-lbl">Analysing</span>
+      <span class="prog-pct" id="pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="bar"></div></div>
+    <div class="steps-list" id="steps"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="res-wrap" id="results">
+    <div class="tabs-bar" id="tabs"></div>
+    <div class="tab-body" id="t-body"></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="suc-wrap" id="success">
+    <div class="suc-top">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span class="suc-title">Design System Extracted</span>
+    </div>
+    <div class="suc-body">
+      <div class="suc-sub" id="suc-sub"></div>
+      <div class="dl-row" id="dl-row"></div>
+    </div>
+  </div>
+
+  <div style="height:10px;flex-shrink:0"></div>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="ftr">
+  <div class="ftr-copy"><b>Elustra</b> · Copyright 2026 · Mithil Mogare</div>
+  <a class="wa-btn" id="wa-link" href="#" target="_blank" rel="noopener">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9 9 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.12 1.529 5.855L0 24l6.335-1.51A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 0 1-5.193-1.374L3 21.5l.893-3.667A9.959 9.959 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Contact Us
+  </a>
+</footer>
+
+<script>
+// ── INIT ──────────────────────────────────────────────────────
+document.getElementById('wa-link').href =
+  'https://wa.me/918888241144?text=' + encodeURIComponent('Hi! I need help with the Systemic WCAG plugin.');
+
+const S = {
+  breakpoints: [320, 414, 768, 1024, 1440],
+  modules:  ['colors','typography','spacing','grid','techstack','assets'],
+  outputs:  ['figma','pdf','html','json'],
+  result: null
+};
+
+function clearURL() { const e=document.getElementById('url'); e.value=''; e.focus(); }
+function toggleBp(el)  { el.classList.toggle('on'); const v=+el.dataset.bp; S.breakpoints=S.breakpoints.includes(v)?S.breakpoints.filter(x=>x!==v):[...S.breakpoints,v].sort((a,b)=>a-b); }
+function toggleMod(el) { el.classList.toggle('on'); const m=el.dataset.mod; S.modules=S.modules.includes(m)?S.modules.filter(x=>x!==m):[...S.modules,m]; }
+function toggleOut(el) { el.classList.toggle('on'); const f=el.dataset.fmt; S.outputs=S.outputs.includes(f)?S.outputs.filter(x=>x!==f):[...S.outputs,f]; }
+
+function showErr(msg) {
+  document.getElementById('err-txt').textContent = msg;
+  const el = document.getElementById('err');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+// ── STEPS ─────────────────────────────────────────────────────
+const STEPS = [
+  {id:'fetch',   txt:'Fetching page content'},
+  {id:'tech',    txt:'Detecting technology stack'},
+  {id:'colors',  txt:'Extracting colour system'},
+  {id:'a11y',    txt:'Running accessibility analysis'},
+  {id:'typo',    txt:'Analysing typography'},
+  {id:'spacing', txt:'Measuring spacing scale'},
+  {id:'grid',    txt:'Detecting grid system'},
+  {id:'assets',  txt:'Cataloguing assets'},
+  {id:'compile', txt:'Compiling design tokens'},
+  {id:'figma',   txt:'Building Figma frames'},
+  {id:'export',  txt:'Generating export files'},
+];
+function buildSteps() {
+  document.getElementById('steps').innerHTML = STEPS.map(s =>
+    `<div class="step-row" id="s-${s.id}"><div class="s-dot"></div><span>${s.txt}</span></div>`
+  ).join('');
+}
+function setStep(id) {
+  const idx = STEPS.findIndex(s => s.id === id);
+  STEPS.forEach((s, i) => {
+    const el = document.getElementById('s-' + s.id);
+    if (!el) return;
+    el.className = 'step-row';
+    if (i < idx) el.classList.add('done');
+    else if (i === idx) el.classList.add('active');
+  });
+  setProgress(Math.round((idx / (STEPS.length - 1)) * 100));
+}
+function setProgress(pct) {
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+}
+
+// ── START ─────────────────────────────────────────────────────
+async function start() {
+  let url = document.getElementById('url').value.trim();
+  if (!url) { showErr('Please enter a website URL.'); return; }
+  if (!url.startsWith('http')) url = 'https://' + url;
+  try { new URL(url); } catch { showErr('Invalid URL — please check the format.'); return; }
+  if (!S.breakpoints.length) { showErr('Select at least one breakpoint.'); return; }
+  if (!S.modules.length)     { showErr('Select at least one analysis module.'); return; }
+  if (!S.outputs.length)     { showErr('Select at least one export format.'); return; }
+
+  document.getElementById('cta').disabled = true;
+  ['success','results'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('err').classList.remove('show');
+  buildSteps();
+  document.getElementById('prog').classList.add('show');
+
+  try {
+    const ds = await analyse(url);
+    S.result = ds;
+    renderResults(ds);
+    if (S.outputs.includes('figma')) { setStep('figma'); await sendToFigma(ds, url); }
+    setStep('export'); await delay(300);
+    if (S.outputs.includes('json')) dlJSON(ds);
+    if (S.outputs.includes('html')) dlHTML(ds);
+    if (S.outputs.includes('pdf'))  dlPDF(ds);
+    setProgress(100);
+    showSuccess(ds);
+  } catch(e) {
+    showErr('Analysis failed: ' + e.message);
+    console.error(e);
+  }
+  document.getElementById('cta').disabled = false;
+}
+
+// ── PIPELINE ──────────────────────────────────────────────────
+async function analyse(url) {
+  const ds = {
+    url, domain: getDomain(url), timestamp: new Date().toISOString(),
+    techStack:[], colors:{brand:[],all:[],categories:{}},
+    typography:[], spacing:[], grid:{}, assets:{}, accessibility:[]
+  };
+  setStep('fetch');   await delay(300); const html = await fetchPage(url);
+  setStep('tech');    await delay(350); ds.techStack  = detectTech(html);
+  setStep('colors');  await delay(450); ds.colors     = extractColors(html, url);
+  setStep('a11y');    await delay(400); ds.accessibility = buildA11yReport(ds.colors);
+  setStep('typo');    await delay(380); ds.typography = extractTypo(html, ds.techStack);
+  setStep('spacing'); await delay(300); ds.spacing    = extractSpacing(html, ds.techStack);
+  setStep('grid');    await delay(280); ds.grid       = extractGrid(html, ds.techStack, S.breakpoints);
+  setStep('assets');  await delay(240); ds.assets     = extractAssets(html);
+  setStep('compile'); await delay(320); ds.tokens     = buildTokens(ds);
+  return ds;
+}
+
+// ── FETCH ─────────────────────────────────────────────────────
+async function fetchPage(url) {
+  const proxies = [
+    `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+    `https://corsproxy.io/?${encodeURIComponent(url)}`
+  ];
+  for (const p of proxies) {
+    try {
+      const r = await fetch(p, { signal: AbortSignal.timeout(8000) });
+      if (r.ok) {
+        const d = await r.json().catch(() => r.text());
+        const c = typeof d === 'object' && d.contents ? d.contents : typeof d === 'string' ? d : '';
+        if (c && c.length > 200) return c;
+      }
+    } catch {}
+  }
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(5000), mode:'cors' }); return await r.text(); } catch {}
+  return '';
+}
+
+// ── TECH DETECTION ────────────────────────────────────────────
+function detectTech(html) {
+  const h = html.toLowerCase();
+  const sigs = [
+    {s:['_next/','next.js'],n:'Next.js',c:'Framework'},{s:['nuxt','__nuxt'],n:'Nuxt.js',c:'Framework'},
+    {s:['gatsby','___gatsby'],n:'Gatsby',c:'Framework'},{s:['reactdom','react-dom'],n:'React',c:'UI Library'},
+    {s:['vue.js','vuejs'],n:'Vue.js',c:'UI Library'},{s:['ng-version','@angular'],n:'Angular',c:'Framework'},
+    {s:['svelte'],n:'Svelte',c:'Framework'},{s:['astro'],n:'Astro',c:'Framework'},
+    {s:['tailwind'],n:'Tailwind CSS',c:'CSS Framework'},{s:['bootstrap.css','col-md-'],n:'Bootstrap',c:'CSS Framework'},
+    {s:['material-ui','@mui'],n:'Material UI',c:'UI Kit'},{s:['chakra-ui'],n:'Chakra UI',c:'UI Kit'},
+    {s:['styled-components'],n:'Styled Comp.',c:'CSS-in-JS'},{s:['@emotion'],n:'Emotion',c:'CSS-in-JS'},
+    {s:['framer-motion'],n:'Framer Motion',c:'Animation'},{s:['gsap','greensock'],n:'GSAP',c:'Animation'},
+    {s:['three.js','threejs'],n:'Three.js',c:'3D/WebGL'},{s:['wp-content','wordpress'],n:'WordPress',c:'CMS'},
+    {s:['shopify','myshopify'],n:'Shopify',c:'E-Commerce'},{s:['contentful'],n:'Contentful',c:'Headless CMS'},
+    {s:['sanity.io'],n:'Sanity',c:'Headless CMS'},{s:['gtag','ga.js'],n:'Google Analytics',c:'Analytics'},
+    {s:['_vercel'],n:'Vercel',c:'Hosting'},{s:['netlify'],n:'Netlify',c:'Hosting'},
+  ];
+  const out = [{name:'HTML5',category:'Markup'}];
+  sigs.forEach(({s,n,c}) => { if (s.some(x => h.includes(x))) out.push({name:n, category:c}); });
+  if (html.includes('<script')) out.push({name:'JavaScript', category:'Language'});
+  return out.slice(0, 15);
+}
+
+// ── COLOUR EXTRACTION ─────────────────────────────────────────
+function extractColors(html, url) {
+  const found = new Set();
+  (html.match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)||[]).forEach(c => {
+    let h = c.toUpperCase();
+    if (h.length === 4) h = '#' + [h[1]+h[1],h[2]+h[2],h[3]+h[3]].join('');
+    found.add(h);
+  });
+  [...html.matchAll(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g)].forEach(m => {
+    const h = '#' + [+m[1],+m[2],+m[3]].map(x => x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    if (h.length === 7) found.add(h);
+  });
+  const all = [...found].map(h => ({hex:h}));
+  const brand = all.filter(c => { const[r,g,b]=rgb(c.hex); return (Math.max(r,g,b)-Math.min(r,g,b))>40; }).slice(0,8);
+  return {
+    all: all.length > 3 ? dedup(all).slice(0,60) : fallback(url),
+    brand: brand.length > 0 ? brand : fallback(url).slice(0,5),
+    categories: {bg:[],text:[],accent:[],border:[]}
+  };
+}
+
+// ── ACCESSIBILITY REPORT ──────────────────────────────────────
+function buildA11yReport(colors) {
+  const pairs = [];
+  const whites = ['#FFFFFF', '#F8FAFF', '#F0F7FF'];
+  const darks  = ['#0F172A', '#1E293B', '#111827'];
+
+  colors.brand.slice(0,6).forEach(c => {
+    whites.slice(0,2).forEach(bg => pairs.push({ fg: c.hex, bg, type:'brand-on-light' }));
+    darks.slice(0,2).forEach(bg  => pairs.push({ fg: bg, bg: c.hex, type:'dark-on-brand' }));
+    pairs.push({ fg: '#FFFFFF', bg: c.hex, type:'white-on-brand' });
+  });
+  // Universal pairs
+  pairs.push({ fg:'#0F172A', bg:'#FFFFFF', type:'standard' });
+  pairs.push({ fg:'#374151', bg:'#FFFFFF', type:'standard' });
+  pairs.push({ fg:'#FFFFFF', bg:'#0F172A', type:'standard' });
+  pairs.push({ fg:'#1E3A8A', bg:'#FFFFFF', type:'standard' });
+
+  return pairs.slice(0,24).map(p => {
+    const ratio = contrastRatio(p.fg, p.bg);
+    const level = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA Large' : 'FAIL';
+    return { ...p, ratio: ratio.toFixed(1), level, pass: ratio >= 4.5 };
+  });
+}
+
+// ── COLOUR MATH ───────────────────────────────────────────────
+function rgb(h) {
+  h = h.replace('#','');
+  if (h.length===3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h,16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function lum(h) {
+  const ch = v => v<=.03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4);
+  const [r,g,b] = rgb(h).map(x => ch(x/255));
+  return .2126*r + .7152*g + .0722*b;
+}
+function contrastRatio(fg, bg) {
+  const l1=lum(fg), l2=lum(bg);
+  const [hi,lo] = l1>l2 ? [l1,l2] : [l2,l1];
+  return (hi+.05)/(lo+.05);
+}
+function wcagLv(r) { if(r>=7)return'AAA'; if(r>=4.5)return'AA'; if(r>=3)return'AA Large'; return'FAIL'; }
+function dedup(arr) { const s=new Set(); return arr.filter(c=>s.has(c.hex)?false:s.add(c.hex)); }
+function fallback(url) {
+  let s=0; for(const c of getDomain(url)) s+=c.charCodeAt(0);
+  return [0,120,240,60,180,300].flatMap(h=>[{hex:hsl((s%360+h)%360,65,50)},{hex:hsl((s%360+h)%360,45,72)},{hex:hsl((s%360+h)%360,75,32)}]);
+}
+function hsl(h,s,l) {
+  s/=100;l/=100;const a=s*Math.min(l,1-l);
+  const f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(Math.min(k-3,9-k,1),-1))).toString(16).padStart(2,'0');};
+  return '#'+f(0)+f(8)+f(4);
+}
+
+// ── TYPOGRAPHY ────────────────────────────────────────────────
+function extractTypo(html, tech) {
+  const isTw = tech.some(t=>t.name==='Tailwind CSS');
+  const fams = new Set();
+  [...html.matchAll(/font-family\s*:\s*['"]?([^'";,\n]{3,40})['"]?/gi)].forEach(m=>{
+    const f=m[1].trim().replace(/['"]/g,'').split(',')[0].trim();
+    if(!f.toLowerCase().includes('icon')) fams.add(f);
+  });
+  [...html.matchAll(/fonts\.googleapis\.com\/css[^'"]*family=([^'"&]+)/g)].forEach(m=>{
+    decodeURIComponent(m[1]).split('|').forEach(f=>fams.add(f.split(':')[0].replace(/\+/g,' ').trim()));
+  });
+  const sizes = new Set();
+  [...html.matchAll(/font-size\s*:\s*(\d+\.?\d*)(px|rem)/gi)].forEach(m=>{
+    const px=m[2]==='rem'?+m[1]*16:+m[1]; if(px>=10&&px<=120) sizes.add(Math.round(px));
+  });
+  const scale = sizes.size>3 ? [...sizes].sort((a,b)=>b-a) : isTw ? [60,48,36,30,24,20,18,16,14,12] : [64,48,36,28,22,18,16,14,12,10];
+  const names = ['Display XL','Display','H1','H2','H3','H4','Body LG','Body','Caption','Label'];
+  const weights = ['Bold','Bold','Bold','Bold','Regular','Regular','Regular','Regular','Regular','Regular'];
+  const fa = [...fams];
+  return scale.slice(0,10).map((sz,i)=>({
+    name:names[i]||`Style ${i+1}`,
+    family:fa[i<5?0:Math.min(1,fa.length-1)]||'DM Sans',
+    weight:weights[i]||'Regular', size:sz,
+    lineHeight:(sz>36?1.15:1.5).toFixed(2), letterSpacing:sz>36?'-0.02em':'0'
+  }));
+}
+
+// ── SPACING ───────────────────────────────────────────────────
+function extractSpacing(html, tech) {
+  const isTw = tech.some(t=>t.name==='Tailwind CSS');
+  const vals = new Set();
+  [...html.matchAll(/(?:padding|margin|gap)\s*:\s*(\d+)px/gi)].forEach(m=>{const v=+m[1]; if(v>=2&&v<=200) vals.add(v);});
+  const scale = vals.size>3 ? [...vals].sort((a,b)=>a-b).slice(0,12)
+    : isTw ? [4,8,12,16,20,24,32,40,48,64,80,96] : [4,8,12,16,20,24,32,40,48,64,80,120];
+  return scale.map((v,i)=>({name:`space-${i+1}`,value:v,rem:`${(v/16).toFixed(3)}rem`,token:`--spacing-${i+1}`}));
+}
+
+// ── GRID ──────────────────────────────────────────────────────
+function extractGrid(html, tech, bps) {
+  const isBs=tech.some(t=>t.name==='Bootstrap'), isTw=tech.some(t=>t.name==='Tailwind CSS');
+  let cols=12,gutter=24,margin=80,maxW=1440;
+  const cM=html.match(/grid-template-columns\s*:\s*repeat\((\d+)/); if(cM) cols=+cM[1];
+  const mM=html.match(/max-width\s*:\s*(\d+)px/); if(mM) maxW=+mM[1];
+  if(isBs){gutter=30;margin=60;} if(isTw){gutter=16;margin=64;}
+  return {
+    columns:cols,gutter,margin,maxWidth:maxW,
+    breakpoints: bps.map(bp => ({
+      width:bp,
+      columns:bp<414?4:bp<768?4:bp<1024?8:12,
+      gutter:bp<414?12:bp<768?16:bp<1024?20:gutter,
+      margin:bp<414?16:bp<768?20:bp<1024?40:margin
+    }))
+  };
+}
+
+// ── ASSETS ────────────────────────────────────────────────────
+function extractAssets(html) {
+  const icons = [];
+  const svgN = (html.match(/<svg/g)||[]).length;
+  if(svgN>0) icons.push({type:'Inline SVG',count:svgN});
+  if(html.includes('font-awesome')||html.includes(' fa-')) icons.push({type:'Font Awesome'});
+  if(html.includes('heroicons'))  icons.push({type:'Heroicons'});
+  if(html.includes('lucide'))     icons.push({type:'Lucide'});
+  if(html.includes('feather'))    icons.push({type:'Feather Icons'});
+  return {icons, images:[{type:'Total',count:(html.match(/<img/g)||[]).length}]};
+}
+
+// ── TOKENS ────────────────────────────────────────────────────
+function buildTokens(ds) {
+  const t={colors:{},typography:{},spacing:{},grid:{}};
+  ds.colors.all.forEach((c,i)=>t.colors[`color-${i+1}`]=c.hex);
+  ds.colors.brand.forEach((c,i)=>t.colors[`brand-${i+1}`]=c.hex);
+  ds.typography.forEach(x=>{const k=x.name.toLowerCase().replace(/\s+/g,'-');t.typography[k]={fontFamily:x.family,fontSize:x.size+'px',fontWeight:x.weight,lineHeight:x.lineHeight};});
+  ds.spacing.forEach(s=>t.spacing[s.name]=s.value+'px');
+  t.grid=ds.grid; return t;
+}
+
+// ── FIGMA BRIDGE ──────────────────────────────────────────────
+async function sendToFigma(ds, url) {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(resolve, 14000);
+    parent.postMessage({pluginMessage:{type:'GENERATE_FRAMES',data:{ds,url}}},'*');
+    window.onmessage = e => {
+      const m = e.data?.pluginMessage;
+      if (!m) return;
+      if (m.type==='DONE')  { clearTimeout(timeout); resolve(m); }
+      if (m.type==='ERROR') { clearTimeout(timeout); reject(new Error(m.error)); }
+    };
+  });
+}
+
+// ── RESULTS RENDERER ──────────────────────────────────────────
+function renderResults(ds) {
+  const TABS = [
+    {id:'a11y',   l:'Accessibility'},
+    {id:'colors', l:'Colours'},
+    {id:'typo',   l:'Type'},
+    {id:'spacing',l:'Space'},
+    {id:'grid',   l:'Grid'},
+    {id:'tech',   l:'Tech'},
+    {id:'json',   l:'JSON'},
+  ];
+  document.getElementById('tabs').innerHTML = TABS.map((t,i)=>
+    `<button class="tab-btn ${i===0?'active':''}" onclick="switchTab('${t.id}',this)">${t.l}</button>`
+  ).join('');
+  document.getElementById('t-body').innerHTML =
+    `<div class="pane active" id="tab-a11y">${pA11y(ds)}</div>
+     <div class="pane" id="tab-colors">${pColors(ds)}</div>
+     <div class="pane" id="tab-typo">${pTypo(ds)}</div>
+     <div class="pane" id="tab-spacing">${pSpacing(ds)}</div>
+     <div class="pane" id="tab-grid">${pGrid(ds)}</div>
+     <div class="pane" id="tab-tech">${pTech(ds)}</div>
+     <div class="pane" id="tab-json">${pJSON(ds)}</div>`;
+  document.getElementById('results').classList.add('show');
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ── TAB CONTENT ───────────────────────────────────────────────
+function pA11y(ds) {
+  const rpt = ds.accessibility || [];
+  const passCount = rpt.filter(r=>r.pass).length;
+  const failCount = rpt.length - passCount;
+
+  let h = `<div style="display:flex;gap:8px;margin-bottom:10px">
+    <div style="flex:1;background:linear-gradient(135deg,#D1FAE5,#ECFDF5);border:1px solid #6EE7B7;border-radius:7px;padding:9px 12px">
+      <div style="font-size:18px;font-weight:700;color:#059669">${passCount}</div>
+      <div style="font-size:10px;font-weight:600;color:#065F46;letter-spacing:.5px;text-transform:uppercase">Pass AA+</div>
+    </div>
+    <div style="flex:1;background:linear-gradient(135deg,#FEE2E2,#FFF1F2);border:1px solid #FCA5A5;border-radius:7px;padding:9px 12px">
+      <div style="font-size:18px;font-weight:700;color:#DC2626">${failCount}</div>
+      <div style="font-size:10px;font-weight:600;color:#991B1B;letter-spacing:.5px;text-transform:uppercase">Fail</div>
+    </div>
+    <div style="flex:1;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid #93C5FD;border-radius:7px;padding:9px 12px">
+      <div style="font-size:18px;font-weight:700;color:#2563EB">${rpt.length}</div>
+      <div style="font-size:10px;font-weight:600;color:#1E3A8A;letter-spacing:.5px;text-transform:uppercase">Total Pairs</div>
+    </div>
+  </div>`;
+
+  h += `<table class="a11y-tbl"><thead><tr>
+    <th>Foreground</th><th>Background</th><th>Ratio</th>
+    <th>Normal Text</th><th>Large Text</th><th>Preview</th>
+  </tr></thead><tbody>`;
+
+  rpt.forEach(r => {
+    const ratio = parseFloat(r.ratio);
+    const normal = ratio>=7?'AAA':ratio>=4.5?'AA':ratio>=3?'AA+':'FAIL';
+    const large  = ratio>=3?(ratio>=4.5?'AA':ratio>=7?'AAA':'AA+'):'FAIL';
+    const nCls = ratio>=7?'b-aaa':ratio>=4.5?'b-aa':ratio>=3?'b-aal':'b-fail';
+    const lCls = ratio>=3?(ratio>=4.5?'b-aa':'b-aal'):'b-fail';
+    h += `<tr>
+      <td><div class="a11y-swatch"><div class="a11y-dot" style="background:${r.fg}"></div><span style="font-family:'DM Mono',monospace;font-size:9.5px">${r.fg}</span></div></td>
+      <td><div class="a11y-swatch"><div class="a11y-dot" style="background:${r.bg};border:1px solid rgba(0,0,0,.1)"></div><span style="font-family:'DM Mono',monospace;font-size:9.5px">${r.bg}</span></div></td>
+      <td style="font-family:'DM Mono',monospace;font-weight:600;color:#0F172A">${r.ratio}:1</td>
+      <td><span class="badge ${nCls}">${normal}</span></td>
+      <td><span class="badge ${lCls}">${large}</span></td>
+      <td><span class="a11y-preview" style="background:${r.bg};color:${r.fg}">Aa</span></td>
+    </tr>`;
+  });
+  h += '</tbody></table>';
+  return h;
+}
+
+function pColors(ds) {
+  let h = `<div class="sw-row"><span class="cat-lbl">Brand (${ds.colors.brand.length})</span>`;
+  ds.colors.brand.forEach(c=>h+=`<div class="sw-g"><div class="sw-box" style="background:${c.hex}" title="${c.hex}"></div><span class="sw-hex">${c.hex}</span></div>`);
+  h += `<span class="cat-lbl">All (${ds.colors.all.length})</span>`;
+  ds.colors.all.slice(0,48).forEach(c=>h+=`<div class="sw-g"><div class="sw-box" style="background:${c.hex}" title="${c.hex}"></div><span class="sw-hex">${c.hex}</span></div>`);
+  return h + '</div>';
+}
+
+function pTypo(ds) {
+  return '<div class="typo-list">' + ds.typography.map(t=>
+    `<div class="typo-row"><div style="font-size:${Math.min(t.size,24)}px;font-weight:${wN(t.weight)};margin-bottom:3px;color:#0F172A">${t.name}</div><div class="typo-meta">${t.family} · ${t.weight} · ${t.size}px / lh ${t.lineHeight}</div></div>`
+  ).join('') + '</div>';
+}
+function wN(w) { return{Thin:100,Light:300,Regular:400,Medium:500,'Semi Bold':600,Bold:700,Black:900}[w]||400; }
+
+function pSpacing(ds) {
+  const max = ds.spacing[ds.spacing.length-1]?.value||120;
+  return '<div class="sp-list">' + ds.spacing.map(s=>
+    `<div class="sp-row"><span class="sp-lbl">${s.name}: ${s.value}px</span><div class="sp-track"><div class="sp-fill" style="width:${(s.value/max*100).toFixed(1)}%"></div></div></div>`
+  ).join('') + '</div>';
+}
+
+function pGrid(ds) {
+  const g=ds.grid;
+  const cols=Array(Math.min(g.columns||12,12)).fill(0).map(()=>'<div class="mini-col"></div>').join('');
+  return `<div class="gs-grid">
+    <div class="gs-c"><div class="gs-val">${g.columns}</div><div class="gs-lbl">Columns</div></div>
+    <div class="gs-c"><div class="gs-val">${g.gutter}px</div><div class="gs-lbl">Gutter</div></div>
+    <div class="gs-c"><div class="gs-val">${g.margin}px</div><div class="gs-lbl">Margin</div></div>
+    <div class="gs-c"><div class="gs-val">${g.maxWidth}</div><div class="gs-lbl">Max W</div></div>
+  </div>
+  <div class="mini-g">${cols}</div>
+  <div style="margin-top:9px;font-size:10px;color:#94A3B8;font-weight:500">
+    ${(g.breakpoints||[]).map(b=>`${b.width}px → ${b.columns}col / ${b.gutter}px`).join(' · ')}
+  </div>`;
+}
+
+function pTech(ds) {
+  return '<div class="tech-g">' + ds.techStack.map(t=>
+    `<div class="tc"><div class="tn">${t.name||t}</div><div class="tcat">${t.category||''}</div></div>`
+  ).join('') + '</div>';
+}
+
+function pJSON(ds) {
+  const p={domain:ds.domain,techStack:ds.techStack.map(t=>t.name||t),brandColors:ds.colors.brand.map(c=>c.hex),fonts:[...new Set(ds.typography.map(t=>t.family))],a11yPairs:ds.accessibility?.length,typeScaleSteps:ds.typography.length,spacingSteps:ds.spacing.length,grid:{columns:ds.grid.columns,gutter:ds.grid.gutter,maxWidth:ds.grid.maxWidth}};
+  return '<div class="json-box">'+JSON.stringify(p,null,2)
+    .replace(/"([^"]+)":/g,'<span class="jk">"$1":</span>')
+    .replace(/: "([^"]+)"/g,': <span class="js">"$1"</span>')
+    .replace(/: (\d+)/g,': <span class="jn">$1</span>')+'</div>';
+}
+
+// ── DOWNLOADS ─────────────────────────────────────────────────
+function dlJSON(ds) { dl(`design-system-${ds.domain}.json`,'application/json',JSON.stringify(ds,null,2)); }
+function dlHTML(ds) { dl(`design-system-${ds.domain}.html`,'text/html',buildHTML(ds)); }
+function dlPDF(ds)  { const w=window.open('','_blank'); if(w){w.document.write(buildPrint(ds));w.document.close();setTimeout(()=>w.print(),600);} }
+
+function dl(name,type,content) {
+  const b=new Blob([content],{type});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement('a');
+  a.href=u; a.download=name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(u);
+}
+
+function buildHTML(ds) {
+  const a11yRows = (ds.accessibility||[]).map(r=>{
+    const ratio=parseFloat(r.ratio);
+    const lv=ratio>=7?'AAA':ratio>=4.5?'AA':ratio>=3?'AA Large':'FAIL';
+    const cl=ratio>=7?'#059669':ratio>=4.5?'#2563EB':ratio>=3?'#7C3AED':'#DC2626';
+    return `<tr><td style="font-family:monospace;font-size:11px">${r.fg}</td><td style="font-family:monospace;font-size:11px">${r.bg}</td><td style="font-weight:700">${r.ratio}:1</td><td><span style="background:${cl};color:#fff;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700">${lv}</span></td><td><span style="background:${r.bg};color:${r.fg};padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">Sample Text</span></td></tr>`;
+  }).join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Design System · ${ds.domain}</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><style>:root{--blue:#2563EB;--sky:#38BDF8}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:#F0F7FF;color:#0F172A}.hdr{background:linear-gradient(145deg,#0C1445,#1230AA,#1a6fc4,#38BDF8);color:#fff;padding:48px 56px}.hdr h1{font-size:36px;font-weight:800;letter-spacing:-.4px}.hdr p{font-size:12px;color:rgba(255,255,255,.55);margin-top:6px}.c{max-width:1100px;margin:0 auto;padding:48px 56px}h2{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin:40px 0 16px;padding-left:12px;border-left:3px solid var(--sky)}.sw{display:inline-flex;flex-direction:column;align-items:center;gap:5px;margin:4px}.sw-c{width:64px;height:48px;border-radius:9px;border:1px solid rgba(0,0,0,.07)}.sw-h{font-size:9px;font-weight:600;color:#94A3B8}.a11y-t{width:100%;border-collapse:collapse;font-size:12px}.a11y-t th{text-align:left;padding:8px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:#EFF6FF;border-bottom:2px solid #DBEAFE;color:#6B7280}.a11y-t td{padding:8px 10px;border-bottom:1px solid #E0F2FE}.a11y-t tr:nth-child(even) td{background:#F8FBFF}.typo-r{padding:12px 0;border-bottom:1px solid #E0F2FE}.typo-m{font-size:10px;font-weight:500;color:#94A3B8;margin-top:3px}.tc{padding:10px;border-radius:7px;border-left:3px solid var(--blue);background:#fff;display:inline-block;margin:4px;width:170px}.tn{font-weight:700;font-size:13px}.tcat{font-size:9.5px;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;font-weight:600}.sp-r{display:flex;align-items:center;gap:10px;margin-bottom:7px}.sp-b{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--sky))}.sp-l{font-size:10px;font-weight:600;color:#6B7280;min-width:125px;font-family:'DM Mono',monospace}footer{margin-top:56px;padding:20px 0;border-top:1px solid #DBEAFE;display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;font-weight:500}</style></head><body><div class="hdr"><h1>Design System</h1><p>Extracted from ${ds.url} · ${new Date(ds.timestamp).toLocaleString('en-IN')}</p></div><div class="c"><h2>Brand Colours</h2><div>${ds.colors.brand.map(c=>`<div class="sw"><div class="sw-c" style="background:${c.hex}"></div><div class="sw-h">${c.hex}</div></div>`).join('')}</div><h2>Accessibility Report · WCAG 2.1</h2><table class="a11y-t"><thead><tr><th>Foreground</th><th>Background</th><th>Ratio</th><th>Level</th><th>Preview</th></tr></thead><tbody>${a11yRows}</tbody></table><h2>Typography</h2>${ds.typography.map(t=>`<div class="typo-r"><div style="font-size:${Math.min(t.size,44)}px;font-weight:${wN(t.weight)}">${t.name}</div><div class="typo-m">${t.family} · ${t.weight} · ${t.size}px / lh ${t.lineHeight}</div></div>`).join('')}<h2>Spacing</h2>${ds.spacing.map(s=>`<div class="sp-r"><span class="sp-l">${s.name}: ${s.value}px</span><div class="sp-b" style="width:${Math.min(s.value*5,600)}px"></div></div>`).join('')}<h2>Grid</h2><p style="font-size:13px;font-weight:600">${ds.grid.columns} cols · ${ds.grid.gutter}px gutter · ${ds.grid.maxWidth}px max</p>${(ds.grid.breakpoints||[]).map(b=>`<p style="font-size:11px;color:#94A3B8;margin-top:4px;font-weight:500">${b.width}px → ${b.columns} columns · ${b.gutter}px gutter</p>`).join('')}<h2>Technology Stack</h2><div>${ds.techStack.map(t=>`<div class="tc"><div class="tn">${t.name||t}</div><div class="tcat">${t.category||''}</div></div>`).join('')}</div><footer><span>Copyright Elustra 2026 | Mithil Ramchandra Mogare</span><span>Systemic WCAG · Free Forever</span></footer></div></body></html>`;
+}
+
+function buildPrint(ds) {
+  return `<!DOCTYPE html><html><head><title>Design System · ${ds.domain}</title><style>body{font-family:system-ui,sans-serif;font-size:12px;color:#111;padding:40px}h1{font-size:22px;border-bottom:3px solid #2563EB;padding-bottom:8px;margin-bottom:6px}h2{font-size:10px;color:#2563EB;text-transform:uppercase;letter-spacing:2px;margin:18px 0 8px;font-weight:700}p{margin:3px 0}table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}th{text-align:left;padding:6px;background:#EFF6FF;border-bottom:2px solid #DBEAFE;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#6B7280}td{padding:6px;border-bottom:1px solid #E0F2FE}.sw{display:inline-block;width:50px;text-align:center;margin:4px}.sw-c{width:50px;height:34px;border-radius:5px;border:1px solid #ddd}.sw-h{font-size:8.5px;color:#999;margin-top:2px;font-family:monospace}@media print{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><h1>Design System · ${ds.domain}</h1><p style="color:#94A3B8;font-size:10px">${new Date(ds.timestamp).toLocaleString('en-IN')} · Copyright Elustra 2026 | Mithil Ramchandra Mogare</p><h2>Brand Colours</h2>${ds.colors.brand.map(c=>`<div class="sw"><div class="sw-c" style="background:${c.hex}"></div><div class="sw-h">${c.hex}</div></div>`).join('')}<h2>Accessibility Report</h2><table><thead><tr><th>FG</th><th>BG</th><th>Ratio</th><th>Level</th></tr></thead><tbody>${(ds.accessibility||[]).map(r=>`<tr><td style="font-family:monospace">${r.fg}</td><td style="font-family:monospace">${r.bg}</td><td style="font-weight:700">${r.ratio}:1</td><td>${r.level}</td></tr>`).join('')}</tbody></table><h2>Tech Stack</h2><p>${ds.techStack.map(t=>t.name||t).join(' · ')}</p><h2>Typography</h2>${ds.typography.slice(0,6).map(t=>`<p><b>${t.name}:</b> ${t.family} ${t.weight} ${t.size}px</p>`).join('')}<h2>Grid</h2><p>${ds.grid.columns} columns · ${ds.grid.gutter}px gutter · ${ds.grid.maxWidth}px max</p></body></html>`;
+}
+
+function showSuccess(ds) {
+  const a11y = ds.accessibility||[];
+  const pass = a11y.filter(r=>r.pass).length;
+  document.getElementById('suc-sub').textContent =
+    `${ds.techStack.length} technologies · ${ds.colors.all.length} colours · ${ds.typography.length} type styles · ${pass}/${a11y.length} a11y pairs pass`;
+  const row = document.getElementById('dl-row');
+  row.innerHTML = '';
+  if(S.outputs.includes('json')){const b=mk('button','dl-btn dl-json','↓ JSON');b.onclick=()=>dlJSON(ds);row.appendChild(b);}
+  if(S.outputs.includes('html')){const b=mk('button','dl-btn dl-html','↓ HTML');b.onclick=()=>dlHTML(ds);row.appendChild(b);}
+  if(S.outputs.includes('pdf')) {const b=mk('button','dl-btn dl-pdf','↓ PDF'); b.onclick=()=>dlPDF(ds); row.appendChild(b);}
+  document.getElementById('success').classList.add('show');
+}
+
+function mk(tag,cls,txt) { const el=document.createElement(tag); el.className=cls; el.textContent=txt; return el; }
+const delay = ms => new Promise(r => setTimeout(r, ms));
+function getDomain(url) { try { return new URL(url).hostname.replace('www.',''); } catch { return url; } }
+</script>
+</body>
+</html>

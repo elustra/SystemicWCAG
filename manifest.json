@@ -1,0 +1,13 @@
+{
+  "name": "Systemic WCAG",
+  "id": "systemic-wcag-design-extractor",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma", "figjam"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "reasoning": "Fetches user-provided website URLs through CORS proxies to extract design systems, colour palettes, typography, spacing tokens, and tech stack fingerprints for WCAG compliance analysis and design token generation."
+  }
+}
